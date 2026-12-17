@@ -1,6 +1,6 @@
 # OnAir
 
-> **Source is private.** This repository documents OnAir: what it does, how it is built, its design docs and its file structure ([STRUCTURE.md](STRUCTURE.md)). The code itself is not published. Write-up at [lukeghanna.com](https://lukeghanna.com/work/onair).
+> **Source is private.** This repository documents OnAir: what it does, how it is built, its design docs and its file structure ([STRUCTURE.md](STRUCTURE.md)). The code itself is not published. Write-up at [lukehanna.com](https://lukehanna.com/work/onair).
 
 A macOS desktop player that turns "click a game" into a live stream that stays up.
 
