@@ -48,8 +48,8 @@ More in [docs/FAILOVER.md](docs/FAILOVER.md) and [docs/ARCHITECTURE.md](docs/ARC
 Sources plug in through one interface, `SourceAdapter.getCandidateStreams(game)`.
 Everything downstream (matching, probing, ranking, playback, failover) is source-agnostic.
 
-OnAir ships with a small set of built-in third-party sources in `src/main/adapters/sources/`, each a config on the shared `InterceptAdapter` base and registered at startup.
-It also includes a **fixture source**: a local HLS origin serving two streams with a sliding live window, which can be told to fail the way real sources do.
+Each built-in source is a small config on a shared `InterceptAdapter` base, registered at startup, so adding one doesn't touch the engine.
+The one behind everything shown here is the **fixture source**: a local HLS origin serving two streams with a sliding live window, which can be told to fail the way real sources do.
 That's how the pipeline is developed, tested, and demoed.
 [docs/ADAPTERS.md](docs/ADAPTERS.md) covers writing an adapter for streams you have access to.
 
@@ -80,7 +80,7 @@ The Diagnostics screen shows each switch as it happens.
 Tests:
 
 ```bash
-npm test                    # 527 unit + integration tests
+npm test                    # 740 unit + integration tests
 npm run setup:browser       # one-time: Chromium for Playwright
 npm run test:browser        # never-black invariant with a real decoder
 npm run typecheck
@@ -112,7 +112,7 @@ Some bugs taught more than the features they broke:
 ## Status
 
 - Works end to end against the fixture source: discovery, ranking, playback, failover across candidates and re-extraction, continuity, diagnostics. The embedded-player rung is covered by unit tests, since the fixture has no embed page
-- 538 tests across 32 suites, plus 7 real-decoder browser tests
+- 740 tests across 39 suites, plus 7 real-decoder browser tests
 - macOS only; not packaged or signed for distribution
 - Game tiles show ESPN logos, team colors, live score and clock, refreshed at the 60-second live poll
 
